@@ -1,0 +1,20 @@
+﻿@model Medical_Lab_Report_Management.Models.LabTestModel
+@{
+    ViewData["Title"] = "Add_New_LabTest";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Add_New_LabTest</h1>
+
+
+<form asp-action="Click_Action" method="post">
+    <input asp-for="TestName" placeholder="Test Name" class="form-control" />
+    <input asp-for="Unit" placeholder="Unit" class="form-control" />
+    <input asp-for="NormalRange" placeholder="Normal Range" class="form-control" />
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <label>Susseccfully Added</label>
+}

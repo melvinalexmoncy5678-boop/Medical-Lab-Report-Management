@@ -1,0 +1,48 @@
+﻿@model List<Medical_Lab_Report_Management.Models.LabReportDetailModel>
+@{
+    ViewData["Title"] = "ViewReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int reportId = Context.Request.Query["id"];
+}
+
+<h2>Lab Report</h2>
+
+<!-- 🔽 DOWNLOAD BUTTON -->
+<a asp-action="DownloadPdf"
+   asp-controller="Report"
+   asp-route-id="@reportId"
+   class="btn btn-danger">
+    Download PDF
+</a>
+
+<br />
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Test</th>
+            <th>Result</th>
+            <th>Unit</th>
+            <th>Normal Range</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PatientName</td>
+                <td>@item.Age</td>
+                <td>@item.Gender</td>
+                <td>@item.TestName</td>
+                <td>@item.ResultValue</td>
+                <td>@item.Unit</td>
+                <td>@item.NormalRange</td>
+            </tr>
+        }
+    </tbody>
+</table>

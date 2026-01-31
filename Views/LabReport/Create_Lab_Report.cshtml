@@ -1,0 +1,21 @@
+﻿@model Medical_Lab_Report_Management.Models.LabReportModel
+@{
+    ViewData["Title"] = "Create_Lab_Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create_Lab_Report</h1>
+
+<form asp-action="Click_Action" method="post">
+    <label>Patient</label>
+    <select asp-for="PatientId" asp-items="ViewBag.Patients" class="form-control"></select>
+
+    <input asp-for="Status" value="Pending" class="form-control" />
+
+    <button type="submit" class="btn btn-warning">Create Report</button>
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <label>Susseccfully Created</label>
+}

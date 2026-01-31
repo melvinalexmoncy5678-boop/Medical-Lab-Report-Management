@@ -1,0 +1,23 @@
+﻿@model Medical_Lab_Report_Management.Models.LabTestResultModel
+@{
+    ViewData["Title"] = "AddResult";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Add Lab Test Result</h1>
+
+<form asp-action="AddResult" method="post">
+    <input type="hidden" asp-for="LabReportId" value="@ViewBag.ReportId" />
+
+    <label>Test</label>
+    <select asp-for="LabTestId" asp-items="ViewBag.Tests" class="form-control"></select>
+
+    <input asp-for="ResultValue" placeholder="Result Value" class="form-control" />
+    <input asp-for="Remarks" placeholder="Remarks" class="form-control" />
+
+    <button type="submit" class="btn btn-info">Save Result</button>
+</form>
+@if (TempData["Success"] != null)
+{
+    <label>Added Lab Test Result Successfully</label>
+}

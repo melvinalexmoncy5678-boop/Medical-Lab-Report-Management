@@ -1,0 +1,21 @@
+﻿@model Medical_Lab_Report_Management.Models.PatientModel
+@{
+    ViewData["Title"] = "Add_Patient_PageLoad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Add_Patient_PageLoad</h1>
+
+<center><h2>Patient</h2></center>
+
+<form asp-action="Click_Action" method="post">
+    <input asp-for="PatientName" placeholder="Name" class="form-control" />
+    <input asp-for="Age" placeholder="Age" class="form-control" />
+    <input asp-for="Gender" placeholder="Gender" class="form-control" />
+    <input asp-for="Phone" placeholder="Phone" class="form-control" />
+    <button type="submit" class="btn btn-primary">Save</button>
+    
+</form>
+@if(TempData["Success"]!=null){
+    <label>Susseccfully Added</label>
+    }
