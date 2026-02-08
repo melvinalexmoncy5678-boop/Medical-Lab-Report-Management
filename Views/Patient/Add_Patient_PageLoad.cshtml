@@ -17,5 +17,14 @@
     
 </form>
 @if(TempData["Success"]!=null){
-    <label>Susseccfully Added</label>
+    
+    <label value="TempData[" Success"]"></label>
     }
+
+<nav style="background:#0d6efd; padding:10px;">
+    <a asp-controller="LabReport"
+       asp-action="App_Home"
+       style="color:white; font-weight:bold; text-decoration:none;">
+        🏠 Home
+    </a>
+</nav>

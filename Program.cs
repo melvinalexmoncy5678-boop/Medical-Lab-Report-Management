@@ -1,3 +1,5 @@
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -18,8 +20,9 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=LabTest}/{action=Add_New_LabTest}/{id?}")
+    pattern: "{controller=LabReport}/{action=App_Home}/{id?}")
     .WithStaticAssets();
+
 
 
 app.Run();

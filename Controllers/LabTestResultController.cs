@@ -47,7 +47,7 @@ namespace Medical_Lab_Report_Management.Controllers
             }
 
             TempData["Success"] = "Test result saved";
-            return RedirectToAction("AddResult", new { reportId = model.LabReportId });
+            return RedirectToAction("ViewReport", "Report", new { reportId = model.LabReportId });
         }
         private List<SelectListItem> GetLabTests()
         {

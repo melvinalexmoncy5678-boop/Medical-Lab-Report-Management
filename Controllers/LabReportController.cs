@@ -19,8 +19,9 @@ namespace Medical_Lab_Report_Management.Controllers
         // GET: LabReport/Create
         public IActionResult Create_Lab_Report()
         {
-            return View();
             ViewBag.Patients = GetPatients();
+            return View();
+           
             
         }
 
@@ -50,7 +51,7 @@ namespace Medical_Lab_Report_Management.Controllers
         }
         private List<SelectListItem> GetPatients()
         {
-            List<SelectListItem> list = new();
+            List<SelectListItem> Patients = new();
             string conStr = _configuration.GetConnectionString("DefaultConnection");
 
             using (SqlConnection con = new SqlConnection(conStr))
@@ -62,16 +63,19 @@ namespace Medical_Lab_Report_Management.Controllers
 
                 while (dr.Read())
                 {
-                    list.Add(new SelectListItem
+                    Patients.Add(new SelectListItem
                     {
                         Value = dr["PatientId"].ToString(),
                         Text = dr["PatientName"].ToString()
                     });
                 }
             }
-            return list;
+           return Patients;
         }
 
-       
+        public IActionResult App_Home()
+        {
+            return View();
+        }
     }
 }

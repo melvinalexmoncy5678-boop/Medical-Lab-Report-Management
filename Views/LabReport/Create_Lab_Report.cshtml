@@ -7,15 +7,36 @@
 <h1>Create_Lab_Report</h1>
 
 <form asp-action="Click_Action" method="post">
-    <label>Patient</label>
-    <select asp-for="PatientId" asp-items="ViewBag.Patients" class="form-control"></select>
+    <div class="form-group">
+        <label>Select Patient</label>
+        <select asp-for="PatientId"
+                asp-items="ViewBag.Patients"
+                class="form-control">
+            <option value="">-- Select Patient --</option>
+        </select>
+    </div>
 
-    <input asp-for="Status" value="Pending" class="form-control" />
+    <div class="form-group">
+        <label>Status</label>
+        <input asp-for="Status" class="form-control" />
+    </div>
 
-    <button type="submit" class="btn btn-warning">Create Report</button>
+    <br />
+    <button type="submit" class="btn btn-primary">
+        Create Report
+    </button>
+
 </form>
 
 @if (TempData["Success"] != null)
 {
     <label>Susseccfully Created</label>
 }
+
+<nav style="background:#0d6efd; padding:10px;">
+    <a asp-controller="LabReport"
+       asp-action="App_Home"
+       style="color:white; font-weight:bold; text-decoration:none;">
+        🏠 Home
+    </a>
+</nav>
